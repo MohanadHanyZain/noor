@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    
+    <title>نور ديجيتال - اصنع منتجًا رقميًا في 7 أيام - تفاصيل الكتاب</title>
+    <meta name="description" content="كتاب اصنع منتجًا رقميًا في 7 أيام - دليل عملي خطوة بخطوة لتحويل فكرتك إلى منتج رقمي جاهز للبيع. مع هدية مجانية بقيمة 300 ج.">
+    <meta name="keywords" content="منتج رقمي, كتاب الكتروني, دخل من الانترنت, تسويق, بيع منتجات رقمية">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="product">
+    <meta property="og:url" content="https://www.example.com/product.html">
+    <meta property="og:title" content="نور ديجيتال - اصنع منتجًا رقميًا في 7 أيام - تفاصيل الكتاب">
+    <meta property="og:description" content="كتاب اصنع منتجًا رقميًا في 7 أيام - دليل عملي خطوة بخطوة لتحويل فكرتك إلى منتج رقمي جاهز للبيع.">
+    <meta property="og:image" content="https://www.example.com/assets/images/product1.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        .font-cairo {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+        .animate-pulse-glow {
+            animation: pulse-glow 4s ease-in-out infinite;
+        }
+        
+        .animation-delay-2000 { animation-delay: 2s; }
+        .animation-delay-3000 { animation-delay: 3s; }
+        .animation-delay-4000 { animation-delay: 4s; }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #loading-overlay {
+            opacity: 1;
+            pointer-events: all;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        #loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #loading-overlay .loader-ring {
+            border: 4px solid #e5e7eb;
+            border-top-color: #2563eb;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2.5px;
+            background: linear-gradient(to left, #2563eb, #3b82f6);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        #mobile-menu {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: top;
+        }
+        #mobile-menu.hidden {
+            transform: scaleY(0);
+            opacity: 0;
+            display: none;
+        }
+        #mobile-menu:not(.hidden) {
+            transform: scaleY(1);
+            opacity: 1;
+        }
+
+        .text-gradient-blue {
+            background: linear-gradient(135deg, #2563eb, #3b82f6, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .text-gradient-amber {
+            background: linear-gradient(135deg, #d97706, #f59e0b, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .feature-list li {
+            position: relative;
+            padding-right: 28px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        .feature-list li::before {
+            content: '✅';
+            position: absolute;
+            right: 0;
+            top: 0;
+            font-size: 16px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+        .form-input.error {
+            border-color: #ef4444;
+        }
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+
+        .payment-method {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .payment-method:hover {
+            border-color: #2563eb;
+        }
+        .payment-method.selected {
+            border-color: #2563eb;
+            background-color: #eff6ff;
+        }
+
+        .bonus-badge {
+            animation: pulse-bonus 2s ease-in-out infinite;
+        }
+        @keyframes pulse-bonus {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 640px) {
+            #hero h1 {
+                font-size: 1.8rem !important;
+                line-height: 1.2 !important;
+            }
+            #hero .text-4xl {
+                font-size: 1.6rem !important;
+            }
+            #hero .text-5xl {
+                font-size: 2rem !important;
+            }
+            .py-20 {
+                padding-top: 3rem !important;
+                padding-bottom: 3rem !important;
+            }
+            .py-16 {
+                padding-top: 2rem !important;
+                padding-bottom: 2rem !important;
+            }
+            .mb-12 {
+                margin-bottom: 1.5rem !important;
+            }
+            .gap-8 {
+                gap: 1rem !important;
+            }
+            .grid.md\:grid-cols-2 {
+                grid-template-columns: 1fr !important;
+            }
+            h2.text-3xl {
+                font-size: 1.5rem !important;
+            }
+            .text-lg {
+                font-size: 0.95rem !important;
+            }
+            .text-xl {
+                font-size: 1rem !important;
+            }
+            .px-4 {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+            .p-6 {
+                padding: 1rem !important;
+            }
+            .p-8 {
+                padding: 1.25rem !important;
+            }
+            .gap-6 {
+                gap: 0.75rem !important;
+            }
+            .flex-wrap {
+                gap: 0.5rem !important;
+            }
+            #cta h2 {
+                font-size: 1.8rem !important;
+            }
+            #cta .text-xl {
+                font-size: 1rem !important;
+            }
+            #cta .flex.sm\:flex-row {
+                flex-direction: column !important;
+                width: 100% !important;
+            }
+            #cta .flex.sm\:flex-row a {
+                width: 100% !important;
+                justify-content: center !important;
+                padding: 0.875rem 1.5rem !important;
+                font-size: 1rem !important;
+            }
+            footer .grid {
+                gap: 2rem !important;
+            }
+            html, body {
+                overflow-x: hidden !important;
+                max-width: 100% !important;
+            }
+            * {
+                max-width: 100% !important;
+                box-sizing: border-box !important;
+            }
+            img, svg {
+                max-width: 100% !important;
+                height: auto !important;
+            }
+            .flex.lg\:flex-row {
+                flex-direction: column !important;
+            }
+            .lg\:w-1\/2 {
+                width: 100% !important;
+            }
+            .lg\:text-right {
+                text-align: center !important;
+            }
+            .lg\:justify-end {
+                justify-content: center !important;
+            }
+            .lg\:justify-start {
+                justify-content: center !important;
+            }
+            .bonus-badge {
+                font-size: 0.8rem !important;
+                padding: 0.5rem 1rem !important;
+            }
+            .feature-list li {
+                font-size: 0.85rem !important;
+            }
+        }
+
+        @media (min-width: 641px) and (max-width: 1024px) {
+            .grid.md\:grid-cols-2 {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+            .py-20 {
+                padding-top: 4rem !important;
+                padding-bottom: 4rem !important;
+            }
+            .gap-8 {
+                gap: 1.5rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-cairo bg-gradient-to-br from-slate-50 via-white to-blue-50/30 min-h-screen overflow-x-hidden">
+    
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="fixed inset-0 bg-white z-50 flex items-center justify-center">
+        <div class="flex flex-col items-center gap-6">
+            <div class="relative">
+                <div class="loader-ring"></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <svg class="w-7 h-7 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+            </div>
+            <div class="text-center">
+                <p class="text-gray-700 font-medium">جاري التحميل...</p>
+                <div class="w-48 h-1.5 bg-gray-200 rounded-full mt-3 overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-blue-500 to-blue-700 rounded-full animate-pulse" style="width: 60%;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-40 bg-white/85 backdrop-blur-xl border-b border-gray-100/50 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="flex items-center gap-2.5 group">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl flex items-center justify-center transform group-hover:rotate-12 group-hover:scale-105 transition-all duration-300 shadow-lg shadow-blue-500/25">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-extrabold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">نور ديجيتال</span>
+                    </a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-1 space-x-reverse">
+                    <a href="index.html" class="nav-link text-gray-600 hover:text-blue-600 px-4 py-2 text-sm font-medium transition-colors duration-200">الرئيسية</a>
+                    <a href="product.html" class="nav-link active text-blue-600 px-4 py-2 text-sm font-semibold">المنتج</a>
+                </div>
+                
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="relative w-10 h-10 flex items-center justify-center rounded-xl text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition-all duration-200 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <div id="mobile-menu" class="md:hidden hidden bg-white/95 backdrop-blur-xl border-t border-gray-100/50 pb-5 pt-2">
+                <div class="px-3 pt-2 pb-4 space-y-1">
+                    <a href="index.html" class="block px-4 py-3 text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-xl text-sm font-medium transition-all duration-200">الرئيسية</a>
+                    <a href="product.html" class="block px-4 py-3 text-blue-600 bg-blue-50 rounded-xl text-sm font-semibold transition-all duration-200">المنتج</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-16">
+        
+        <!-- Product Hero -->
+        <section id="hero" class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 text-white py-16">
+            <div class="absolute inset-0 overflow-hidden">
+                <div class="absolute -top-40 -right-40 w-96 h-96 bg-blue-500/20 rounded-full mix-blend-multiply filter blur-3xl animate-pulse-glow"></div>
+                <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-purple-500/20 rounded-full mix-blend-multiply filter blur-3xl animate-pulse-glow animation-delay-3000"></div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center reveal fade-in-up">
+                    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 mb-4">
+                        <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                        <span class="text-sm text-white/90">🔥 الكتاب الأكثر طلباً</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-4">
+                        <span class="text-gradient-blue">اصنع منتجًا رقميًا</span>
+                        <br>
+                        <span class="text-white">في</span>
+                        <span class="text-amber-400">7 أيام</span>
+                    </h1>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                        دليل عملي خطوة بخطوة لتحويل فكرتك إلى منتج رقمي جاهز للبيع، حتى لو كنت تبدأ من الصفر.
+                    </p>
+                    <div class="mt-4 inline-flex items-center gap-3 bg-green-500/20 backdrop-blur-md border border-green-400/30 rounded-full px-5 py-2.5 bonus-badge">
+                        <span class="text-2xl">🎁</span>
+                        <span class="text-sm text-white/90 font-medium">هدية مجانية: متابعة تسويق حسابك لمدة شهر (قيمة 300 ج)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Details + Checkout -->
+        <section class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12">
+                    
+                    <!-- Left Column: Product Image & Info -->
+                    <div>
+                        <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-gray-200 reveal scale-in">
+                            <div class="aspect-[3/4] bg-gradient-to-br from-blue-50 to-blue-100/50 flex items-center justify-center p-8">
+                                <img src="assets/images/product1.png" alt="كتاب اصنع منتجًا رقميًا في 7 أيام" class="w-full h-full object-contain max-h-[500px]">
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center gap-3 mb-4 flex-wrap">
+                                    <span class="text-xs px-3 py-1 bg-blue-100 text-blue-700 rounded-full">📚 منتج رقمي</span>
+                                    <span class="text-xs px-3 py-1 bg-amber-100 text-amber-700 rounded-full">الأكثر مبيعاً</span>
+                                    <span class="text-xs px-3 py-1 bg-green-100 text-green-700 rounded-full">🎁 هدية مجانية</span>
+                                    <span class="text-xs px-3 py-1 bg-purple-100 text-purple-700 rounded-full">PDF</span>
+                                </div>
+                                <div class="flex items-center gap-4 mb-4">
+                                    <span class="text-yellow-400 text-lg">★★★★★</span>
+                                    <span class="text-sm text-gray-500">(4.9 من 500+ تقييم)</span>
+                                </div>
+                                <div class="flex items-center gap-4 flex-wrap">
+                                    <span class="text-3xl font-bold text-blue-600">299 جنيه</span>
+                                    <span class="text-lg text-gray-400 line-through">499 جنيه</span>
+                                    <span class="text-sm bg-green-100 text-green-700 px-3 py-1 rounded-full">وفر 40%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Bonus Section -->
+                        <div class="mt-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-3xl p-6 border-2 border-green-200 shadow-lg reveal fade-in-up">
+                            <div class="flex items-start gap-4">
+                                <div class="text-4xl">🎁</div>
+                                <div>
+                                    <h3 class="font-bold text-gray-900 text-lg">هدية مجانية مع الكتاب</h3>
+                                    <p class="text-gray-700 text-sm mt-1">
+                                        متابعة تسويق حسابك مجاناً لمدة شهر بقيمة <span class="font-bold text-green-600">300 ج</span>
+                                    </p>
+                                    <div class="mt-3 flex items-center gap-2 text-sm text-green-700">
+                                        <span>✓ استشارات تسويقية</span>
+                                        <span>•</span>
+                                        <span>✓ تحليل الحساب</span>
+                                        <span>•</span>
+                                        <span>✓ استراتيجيات نمو</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Column: Checkout Form -->
+                    <div class="reveal fade-in-up">
+                        <div class="bg-white rounded-3xl p-8 shadow-xl border border-gray-200">
+                            <h2 class="text-2xl font-bold text-gray-900 mb-2">اطلب الكتاب الآن</h2>
+                            <p class="text-sm text-gray-500 mb-6">واحصل على الهدية المجانية مع طلبك</p>
+                            
+                            <form id="checkout-form" class="space-y-5">
+                                <div>
+                                    <label class="form-label">الاسم الكامل *</label>
+                                    <input type="text" id="full-name" class="form-input" placeholder="أدخل اسمك الكامل" required>
+                                </div>
+                                
+                                <div>
+                                    <label class="form-label">البريد الإلكتروني *</label>
+                                    <input type="email" id="email" class="form-input" placeholder="example@email.com" required>
+                                </div>
+                                
+                                <div>
+                                    <label class="form-label">رقم الجوال *</label>
+                                    <input type="tel" id="phone" class="form-input" placeholder="+966 50 000 0000" required>
+                                </div>
+                                
+                                <div>
+                                    <label class="form-label">طريقة الدفع</label>
+                                    <div class="space-y-2">
+                                        <label class="payment-method selected flex items-center gap-4 p-3 border-2 rounded-xl">
+                                            <input type="radio" name="payment" value="بطاقة ائتمان / مدى" checked>
+                                            <div class="flex items-center gap-3">
+                                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                                                </svg>
+                                                <div>
+                                                    <div class="font-semibold text-gray-900 text-sm">بطاقة ائتمان / مدى</div>
+                                                    <div class="text-xs text-gray-500">Visa, MasterCard, Mada</div>
+                                                </div>
+                                            </div>
+                                        </label>
+                                        
+                                        <label class="payment-method flex items-center gap-4 p-3 border-2 rounded-xl">
+                                            <input type="radio" name="payment" value="تحويل بنكي">
+                                            <div class="flex items-center gap-3">
+                                                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M3 10v11h18V10"></path>
+                                                </svg>
+                                                <div>
+                                                    <div class="font-semibold text-gray-900 text-sm">تحويل بنكي</div>
+                                                    <div class="text-xs text-gray-500">سيتم إرسال تفاصيل الحساب</div>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="form-label">ملاحظات إضافية</label>
+                                    <textarea id="notes" class="form-input" rows="2" placeholder="أي ملاحظات أو طلبات خاصة..."></textarea>
+                                </div>
+                                
+                                <button type="submit" id="submit-order" class="w-full py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold rounded-2xl transition-all duration-300 transform hover:scale-[1.02] shadow-lg text-lg">
+                                    تأكيد الطلب - 299 جنيه
+                                    <span class="mr-2">💰</span>
+                                </button>
+                                
+                                <div class="flex items-center justify-center gap-4 text-xs text-gray-500">
+                                    <span>🔒 دفع آمن</span>
+                                    <span>•</span>
+                                    <span>📧 تسليم فوري</span>
+                                    <span>•</span>
+                                    <span>🔄 ضمان 30 يوم</span>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <!-- What's Inside -->
+                        <div class="mt-6 bg-white rounded-3xl p-6 shadow-lg border border-gray-200">
+                            <h3 class="font-bold text-gray-900 mb-3 text-lg">📖 ماذا ستتعلم داخل الكتاب؟</h3>
+                            <ul class="feature-list text-gray-700">
+                                <li>كيف تختار فكرة يشتريها الناس بالفعل</li>
+                                <li>كيفية تصميم منتج رقمي احترافي</li>
+                                <li>أفضل أنواع المنتجات الرقمية وأكثرها ربحية</li>
+                                <li>البرامج والأدوات التي تحتاجها للبدء</li>
+                                <li>كيفية تصميم كتاب إلكتروني احترافي</li>
+                                <li>اختيار السعر المناسب لمنتجك</li>
+                                <li>أفضل منصات بيع المنتجات الرقمية للمبتدئين</li>
+                                <li>استراتيجيات التسويق المجاني للحصول على أول العملاء</li>
+                                <li>أشهر الأخطاء التي يقع فيها المبتدئون وكيف تتجنبها</li>
+                                <li>أكثر من ١٥ فكرة لكتب إلكترونية ناجحة يمكنك تنفيذها</li>
+                                <li>مجموعة من Hooks الاحترافية لكتابة بدايات فيديوهات تجذب الانتباه وتساعدك في التسويق</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-slate-900 text-white py-12 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-1 gap-12">
+                <div class="text-center">
+                    <div class="flex items-center justify-center gap-2.5 mb-6">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/25">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-extrabold">نور ديجيتال</span>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed text-sm max-w-md mx-auto">
+                        نقدم لك أفضل الكتب والدورات لمساعدتك على بناء مصدر دخل من الإنترنت.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-6 border-t border-gray-800 text-center">
+                <p class="text-gray-400 text-sm">© 2026 جميع الحقوق محفوظة. نور ديجيتال.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="scroll-top" class="fixed bottom-8 right-8 w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-700 text-white rounded-xl shadow-lg shadow-blue-500/25 hover:shadow-xl transition-all duration-300 hover:scale-110 z-30 flex items-center justify-center opacity-0 invisible">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+        </svg>
+    </button>
+
+    <script>
+        // ============================================
+        // 🔧 رقم واتساب - قابل للتعديل بسهولة
+        // ============================================
+        const WHATSAPP_NUMBER = '01551769920';
+
+        // ============================================
+        // 🚀 دالة إنشاء رسالة واتساب من بيانات الفورم
+        // ============================================
+        function buildWhatsAppMessage(formData) {
+            const { name, email, phone, payment, notes } = formData;
+            
+            let message = '📚 *طلب كتاب "اصنع منتجًا رقميًا في 7 أيام"*%0A';
+            message += '%0A';
+            message += `👤 *الاسم:* ${name}%0A`;
+            message += `📧 *البريد الإلكتروني:* ${email}%0A`;
+            message += `📱 *رقم الجوال:* ${phone}%0A`;
+            message += `💳 *طريقة الدفع:* ${payment}%0A`;
+            
+            if (notes && notes.trim()) {
+                message += `📝 *ملاحظات:* ${notes}%0A`;
+            }
+            
+            message += '%0A';
+            message += `💰 *السعر:* 299 جنيه%0A`;
+            message += `🎁 *الهدية:* متابعة تسويق لمدة شهر (قيمة 300 ج)%0A`;
+            message += '%0A';
+            message += '✅ *يرجى تأكيد الطلب*';
+
+            return message;
+        }
+
+        // ============================================
+        // 🎯 دالة توجيه المستخدم إلى واتساب
+        // ============================================
+        function redirectToWhatsApp(message) {
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // ============================================
+        // 📋 دالة جمع بيانات الفورم
+        // ============================================
+        function getFormData() {
+            const name = document.getElementById('full-name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const notes = document.getElementById('notes').value.trim();
+            
+            // الحصول على طريقة الدفع المختارة
+            const selectedPayment = document.querySelector('input[name="payment"]:checked');
+            const payment = selectedPayment ? selectedPayment.value : 'غير محدد';
+            
+            return { name, email, phone, payment, notes };
+        }
+
+        // ============================================
+        // ✅ دالة التحقق من صحة الحقول
+        // ============================================
+        function validateForm(formData) {
+            const { name, email, phone } = formData;
+            let isValid = true;
+            
+            const nameField = document.getElementById('full-name');
+            const emailField = document.getElementById('email');
+            const phoneField = document.getElementById('phone');
+            
+            [nameField, emailField, phoneField].forEach(field => {
+                if (!field.value.trim()) {
+                    field.classList.add('error');
+                    isValid = false;
+                } else {
+                    field.classList.remove('error');
+                }
+            });
+            
+            return isValid;
+        }
+
+        // ============================================
+        // 🎯 الوظيفة الرئيسية - معالجة إرسال الفورم
+        // ============================================
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            // 1. جمع البيانات
+            const formData = getFormData();
+            
+            // 2. التحقق من الصحة
+            if (!validateForm(formData)) {
+                alert('⚠️ الرجاء تعبئة جميع الحقول المطلوبة (*)');
+                return;
+            }
+            
+            // 3. بناء رسالة واتساب
+            const message = buildWhatsAppMessage(formData);
+            
+            // 4. التوجيه إلى واتساب
+            redirectToWhatsApp(message);
+        }
+
+        // ============================================
+        // 🔄 دوال التهيئة الأصلية (لم يتم التعديل عليها)
+        // ============================================
+        function hideLoading() {
+            const overlay = document.getElementById('loading-overlay');
+            if (overlay) {
+                overlay.classList.add('hidden');
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                }, 800);
+            }
+        }
+
+        function initRevealAnimations() {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+            reveals.forEach(el => observer.observe(el));
+        }
+
+        function initMobileMenu() {
+            const button = document.getElementById('mobile-menu-button');
+            const menu = document.getElementById('mobile-menu');
+            if (button && menu) {
+                button.addEventListener('click', () => {
+                    menu.classList.toggle('hidden');
+                    const path = document.getElementById('menu-icon-path');
+                    if (menu.classList.contains('hidden')) {
+                        path.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+                    } else {
+                        path.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+                    }
+                });
+            }
+        }
+
+        function initNavbarScroll() {
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 100) {
+                    navbar.classList.add('shadow-md');
+                    navbar.style.backgroundColor = 'rgba(255,255,255,0.92)';
+                } else {
+                    navbar.classList.remove('shadow-md');
+                    navbar.style.backgroundColor = 'rgba(255,255,255,0.85)';
+                }
+            });
+        }
+
+        function initScrollTop() {
+            const button = document.getElementById('scroll-top');
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 400) {
+                    button.classList.remove('opacity-0', 'invisible');
+                    button.classList.add('opacity-100', 'visible');
+                } else {
+                    button.classList.add('opacity-0', 'invisible');
+                    button.classList.remove('opacity-100', 'visible');
+                }
+            });
+            button.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        function initPaymentSelection() {
+            const methods = document.querySelectorAll('.payment-method');
+            methods.forEach(method => {
+                method.addEventListener('click', () => {
+                    methods.forEach(m => m.classList.remove('selected'));
+                    method.classList.add('selected');
+                    const radio = method.querySelector('input[type="radio"]');
+                    if (radio) radio.checked = true;
+                });
+            });
+        }
+
+        // ============================================
+        // 🚀 تهيئة التطبيق (تم تعديلها لإضافة الوظيفة الجديدة)
+        // ============================================
+        function initApp() {
+            setTimeout(hideLoading, 800);
+            initRevealAnimations();
+            initMobileMenu();
+            initNavbarScroll();
+            initScrollTop();
+            initPaymentSelection();
+            
+            // ✅ إضافة مستمع الحدث للفورم (الوظيفة الجديدة)
+            const form = document.getElementById('checkout-form');
+            if (form) {
+                form.addEventListener('submit', handleFormSubmit);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
